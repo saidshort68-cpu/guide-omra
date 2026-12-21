@@ -1,0 +1,20 @@
+.DS_Store
+CLAUDE.md
+.claude/
+# Jamais publié : la signature permet de garder les données lors des mises à jour.
+android/signature/
+android/apk/
+android/build/
+# Mots privés à refuser (prénoms, adresses...), un par ligne.
+outils/mots-interdits.txt
+# Les fichiers lourds ont leur propre dépôt.
+ressources/
+# Jamais sur GitHub : enregistrements et photos d'origine (droits non vérifiés pour certains), outils de voix, essais
+outils/sources/humain/
+outils/sources/recitation/
+outils/sources/photos/*.jpg
+outils/.venv-voix/
+outils/essais/
+outils/voix-nouvelle/
+outils/voix-ref.*
+__pycache__/

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne jamais changer "package" : avec la signature, c'est lui qui garde la progression lors des mises à jour. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.guideomra.app">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Micro : ajouter RECORD_AUDIO et MODIFY_AUDIO_SETTINGS seulement si l'application enregistre la voix. -->
+    <application
+        android:label="Ma Omra"
+        android:icon="@drawable/icone"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

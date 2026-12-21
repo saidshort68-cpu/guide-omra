@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône de « Ma Omra » : la Kaaba avec sa bande dorée, sur un fond vert nuit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0E4D45" android:pathData="M24,0h60a24,24 0 0 1 24,24v60a24,24 0 0 1 -24,24h-60a24,24 0 0 1 -24,-24v-60a24,24 0 0 1 24,-24z"/>
+    <path android:fillColor="#1B6E62" android:pathData="M0,78h108v6a24,24 0 0 1 -24,24h-60a24,24 0 0 1 -24,-24z"/>
+    <path android:fillColor="#15181A" android:pathData="M26,40L54,32L82,40V80L54,88L26,80Z"/>
+    <path android:fillColor="#24292B" android:pathData="M54,32L82,40V80L54,88Z"/>
+    <path android:fillColor="#D9A62E" android:pathData="M26,48L54,40L82,48V55L54,47L26,55Z"/>
+    <path android:fillColor="#D9A62E" android:pathData="M62,86V66L72,68V83Z"/>
+    <path android:fillColor="#FFE3A1" android:pathData="M80,14a10,10 0 1 0 8,16a12,12 0 0 1 -8,-16z"/>
+</vector>
