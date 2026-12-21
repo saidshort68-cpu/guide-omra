@@ -32,11 +32,15 @@ if sys.argv[1] == 'essais':
         x, sr = dire(texte, instruct=d, cfg_value=2.0, inference_timesteps=10); ecrire(x, sr, f'{E}/voix-{k}.wav'); print(k, round(len(x) / sr, 1), 's', flush=True)
 else:
     part, parts = int(sys.argv[2]), int(sys.argv[3]); ref = os.path.join(ICI, 'voix-ref.wav'); rt = open(os.path.join(ICI, 'voix-ref.txt'), encoding='utf8').read().strip()
-    textes = json.loads(subprocess.check_output(['node', os.path.join(ICI, 'textes.js')])); D = os.path.join(ICI, 'voix-nouvelle'); os.makedirs(D, exist_ok=True)
+    textes = json.loads(subprocess.check_output(['node', os.path.join(ICI, 'textes.js')])); D = os.environ.get('SORTIE') or os.path.join(ICI, 'voix-nouvelle'); os.makedirs(D, exist_ok=True)
+    if os.environ.get('SEULES'): textes = [t for t in textes if t in set(json.load(open(os.environ['SEULES'], encoding='utf8')))]
+    if os.environ.get('GRAINE'): mx.random.seed(int(os.environ['GRAINE']))
+    REFAIRE = os.environ.get('REFAIRE') == '1'
     for t in textes[part::parts]:
         f = os.path.join(D, nom(t) + '.m4a')
-        if os.path.exists(f): continue
-        dit = t[3:] if t.startswith('ar:') else oral(t)
+        if os.path.exists(f) and not REFAIRE: continue
+        # Arabe : on s'arrête sur la dernière lettre de chaque groupe (pause), comme à l'oral : « Allâhou akbar », pas « akbarou ». Le texte affiché ne change pas.
+        dit = re.sub(r'[\u064b-\u0650\u0652]+(?=\s*(?:[،,.]|$))', '', t[3:]) if t.startswith('ar:') else oral(t)
         x, sr = dire(dit, prompt_audio=ref, prompt_text=rt, ref_audio=ref, cfg_value=2.0, inference_timesteps=10); ecrire(x, sr, f)
         print(json.dumps({'t': t, 'd': round(len(x) / sr, 1)}, ensure_ascii=False), flush=True)
     print('FINI', part, flush=True)

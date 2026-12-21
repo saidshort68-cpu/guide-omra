@@ -1,1 +1,1 @@
-const VERSION_APPLI = '0.1 · n° 2';
+const VERSION_APPLI = '0.2 · n° 3';
