@@ -198,9 +198,12 @@ function finSerie() {
   suite([() => dire(PHRASES.quizfini)]);
 }
 const lireAide = a => suite(a.v.map((x, i) => phrase(mien(x[1]), document.querySelector(`.dit li[data-i="${i}"]`), x[0])));
+// iPhone ou iPad dans Safari, pas encore installé sur l'écran d'accueil.
+const SUR_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
 function ecranReglages() {
   app.innerHTML = `<div class="ecran"><main>${titreEcran('Réglages')}<div class="reglages"><div class="deux petits">${[['h', homme, 'Un homme'], ['f', femme, 'Une femme']].map(([s, f, n]) => `<button data-a="sexe:${s}" class="${S.sexe === s ? 'ici' : ''}"><svg viewBox="0 0 140 170">${f(70, 158, 1.15)}</svg><b>${n}</b></button>`).join('')}</div>
   ${bouton('large', 'refaire', I.refaire, 'Tout recommencer', '<b>Tout recommencer</b>')}
+  ${SUR_IPHONE ? `<section class="maj"><h2>Installer sur l’iPhone</h2><p>Dans Safari, touchez <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>. Ouvrez ensuite « Ma Omra » depuis son icône, une première fois avec Internet. Après, elle marchera même sans Internet.</p></section>` : ''}
   <section class="maj"><h2>Mise à jour</h2><p id="telech"></p><p id="majTexte" aria-live="polite"></p><div id="majBoutons"></div></section>
   <section class="lire"><h2>À savoir</h2><p><b>Version d’essai, pas encore relue.</b> Faites relire ce guide par un imam ou un enseignant qualifié avant de vous en servir ou de le partager. En cas de doute sur place, demandez à un savant.</p><p>Ce guide suit les quatre écoles sunnites. Quand elles diffèrent, c’est écrit dans « En savoir plus ».</p>
   <p>Les explications sont dites par une voix fabriquée sur ordinateur (VoxCPM2, licence libre Apache 2.0). Les versets du Coran sont récités par Mahmoud Khalil Al-Husary (EveryAyah). Plusieurs invocations sont dites par un vrai récitateur (hisnmuslim.com, usage familial seulement).</p><p>Photos : Wikimedia Commons, licences libres. ${CREDITS_PHOTOS.map(([a, l, u]) => `<a target="_blank" rel="noopener" href="${u}">${a}</a> (${l})`).join(', ')}. Tout s’écoute sans Internet.</p><p>Votre progression reste sur votre téléphone. Rien n’est envoyé.</p>
