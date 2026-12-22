@@ -19,3 +19,4 @@ outils/voix-nouvelle/
 outils/voix-ref.*
 __pycache__/
 outils/voix-xtts/
+enregistrements/
