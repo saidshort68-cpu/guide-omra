@@ -20,6 +20,11 @@ for cle, (f, l) in COUPES.items():
     assert len(l) == len(ARABE[cle]), cle
     externe(f'hisn/{f}.mp3', f'{S}/humain/{f}.mp3', f'https://www.hisnmuslim.com/audio/ar/{f}.mp3')
     for t, (a, b) in zip(ARABE[cle], l): vrais['ar:' + t] = [f'hisn/{f}.mp3', round(a * 1000), round(b * 1000)]
+# Phrases seules (texte de app/contenu.js) : « Allâhou akbar » = le 3e takbir de l'invocation du voyage n° 207, qui finit sur une pause.
+SEULES = {'اللَّهُ أَكْبَرُ': ('207', 9.10, 10.95)}
+for t, (f, a, b) in SEULES.items():
+    assert f"'{t}'" in open(os.path.join(APP, 'contenu.js'), encoding='utf8').read(), t
+    externe(f'hisn/{f}.mp3', f'{S}/humain/{f}.mp3', f'https://www.hisnmuslim.com/audio/ar/{f}.mp3'); vrais['ar:' + t] = [f'hisn/{f}.mp3', round(a * 1000), round(b * 1000)]
 for f in sorted(os.listdir(f'{S}/recitation')):
     if f.endswith('.mp3'): externe(f'coran/{f}', f'{S}/recitation/{f}', f'https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/{f}')
 open(os.path.join(APP, 'vrais.js'), 'w', encoding='utf8').write('/* Fichier fabriqué par outils/humain.py : phrase arabe → [enregistrement d\'une vraie personne, de, à (ms)] */\nconst VRAIS = ' + json.dumps(vrais, ensure_ascii=False, indent=1) + ';\n')

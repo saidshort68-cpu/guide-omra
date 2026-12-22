@@ -1,6 +1,6 @@
 {
- "version": "0.2",
- "build": 3,
+ "version": "0.3",
+ "build": 4,
  "minApk": 1,
  "updateUrl": "https://saidshort68-cpu.github.io/guide-omra/",
  "apkUrl": "https://github.com/saidshort68-cpu/guide-omra/releases/latest/download/Guide-Omra.apk",
@@ -14,13 +14,13 @@
   "polices/LICENCE.txt": "24ad59374480f23e0e9e5d17d85365ad231dae4793f457442bb29b2d85f2a25a",
   "polices/amiri-quran.woff2": "9b208435b7ed5f5000b3b17396604194cb8af08bf955662142f42b00db0d5639",
   "polices/lexend.woff2": "1ec8f6ee2750554b4bc59ff0b507d316a82a7ba37e0e5bebc41d3bd9b9faad46",
-  "ressources.js": "69555de9d2066b61d21a6ce498cf5a7409533ec096ef6e81cb43234f978b1188",
+  "ressources.js": "4957f279ecd070d5dc10648715e4a05e5a97a6050aa14a14c82c993a8e3f69e9",
   "scenes.js": "5c1d88646b7022c70ef6da69261760b5a0ad7340b7e7d78bef0dcb097ca89219",
   "style.css": "0e99202f46d5a9fa0aaf0c2bb0b5ab234bcf87f3606f645dc6a91bf93ab1ce5a",
   "telechargements.js": "1b6efaf1e73a0236668a6790579164a70f611d9002c3632e40f954790962a681",
-  "version.js": "f978e2ad607795a3a2d4864a9779a53042a88ac42e626ddb5850a4caeb372448",
+  "version.js": "572d815522bf5483cc572137a32655ec569d8c7a183a9d336e9bb630a2589ecd",
   "voix.js": "e51606144355992600df804cef212f7ac36e9d0c0a182b66b39cc8026c2bb4cc",
-  "vrais.js": "6bbe5a3f330322b4e01dcadaf6b7dc2a6339d47ab717353268011ac467d31098"
+  "vrais.js": "d888147534798b508d89e6cd7c3598d8c3d7e0643e2786cc09ebea49b8e4f4c1"
  },
  "sizes": {
   "app.js": 31359,
@@ -32,12 +32,12 @@
   "polices/LICENCE.txt": 221,
   "polices/amiri-quran.woff2": 45688,
   "polices/lexend.woff2": 39692,
-  "ressources.js": 24587,
+  "ressources.js": 24724,
   "scenes.js": 41970,
   "style.css": 23749,
   "telechargements.js": 8704,
   "version.js": 38,
   "voix.js": 16669,
-  "vrais.js": 1883
+  "vrais.js": 1962
  }
 }

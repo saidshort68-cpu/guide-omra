@@ -10,6 +10,8 @@ M = os.path.expanduser('~/.cache/guide-omra/VoxCPM2-8bit')
 nom = lambda t: hashlib.sha1(t.encode()).hexdigest()[:12]
 def oral(t):   # seulement pour la voix, jamais à l'écran
     for a, b in [('’', "'"), ('‘', "'"), ('«', ''), ('»', ''), ('...', ',')]: t = t.replace(a, b)
+    # Mots arabes écrits comme ils se disent, pour que la voix française les prononce bien (à l'écran rien ne change).
+    for a, b in [(r'\bOmra\b', 'Oumra'), (r'\bMarwa\b', 'Maroua'), (r'\bihram\b', 'i-hrâm'), (r'\bNusuk\b', 'Nousouk')]: t = re.sub(a, b, t)
     t = re.sub(r'\s+', ' ', t).strip(); return t if t[-1] in '.!?' else t.rstrip(',:') + '.'
 m = load_model(M)
 def dire(texte, **k):
